@@ -29,7 +29,7 @@
     // Pour voir la page "inscriptions fermées" avant l'heure : ajoute ?ferme=1 à l'adresse
 
     /* ---------- Tes enregistrements d'écran ----------
-       Fichiers .mp4 du dossier "videos". Chaque vidéo a une image du même nom en .jpg,
+       Fichiers .mp4 du dossier "videos". Chaque vidéo a une image du même nom en .webp,
        affichée pendant le chargement. */
     videoPlateforme: "videos/formations.mp4",
     videosSites: ["videos/site-1.mp4", "videos/site-2.mp4", "videos/site-3.mp4", "videos/site-4.mp4"],
@@ -100,6 +100,7 @@
   .offer{max-width:420px;margin:22px auto 0;padding:24px 22px;border-radius:28px;background:var(--ink);color:#fff;text-align:center;box-shadow:0 34px 60px -34px rgba(23,19,15,.6)}
   .price{font-size:44px;line-height:1.05;font-weight:600;letter-spacing:-.025em}
   .price-sub{font-size:15px;color:var(--cream);margin-top:6px}
+  .price-sub .next{font-size:22px;font-weight:700;letter-spacing:-.02em;color:#ff4d4d;white-space:nowrap}
   .cd-label{margin-top:18px;font-size:14px;font-weight:600;color:#ff8a55}
   .cd{display:flex;gap:8px;margin-top:8px}
   .cd-u{flex:1;min-width:0;padding:10px 4px 8px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);overflow:hidden}
@@ -115,7 +116,8 @@
   .checks li{position:relative;padding-left:32px}
   .checks li::before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;
       background:var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7.5 10 16.5 5.5 12'/%3E%3C/svg%3E") center/13px no-repeat}
-  .offer .checks{margin-top:20px;display:grid;gap:9px;font-size:15px;line-height:1.4}
+  .inc{margin-top:20px;font-size:16px;font-weight:600;text-align:left}
+  .offer .checks{margin-top:11px;display:grid;gap:9px;font-size:15px;line-height:1.4}
 
   .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;padding:12px 22px;border-radius:999px;
        background:var(--btn);color:#fff;font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.2;text-decoration:none;text-align:center;transition:background .2s,transform .2s var(--ease)}
@@ -142,24 +144,35 @@
   }
   .phone{width:min(310px,80vw);padding:10px;border-radius:50px;background:var(--ink);
          box-shadow:0 30px 70px -20px rgba(0,0,0,.35),0 0 0 1px #3d352e inset}
-  .screen{position:relative;width:100%;aspect-ratio:1170/2532;border-radius:40px;overflow:hidden;background:#fff}
+  .screen{background:#17130f center/cover no-repeat;position:relative;width:100%;aspect-ratio:1170/2532;border-radius:40px;overflow:hidden}
   .screen video,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
-  /* ---------- Rangées d'images et de vidéos ---------- */
-  .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;margin:34px -22px 0;padding:4px 22px 14px;scrollbar-width:none}
-  .strip::-webkit-scrollbar{display:none}
-  .card{position:relative;flex:0 0 156px;aspect-ratio:591/1280;border-radius:18px;overflow:hidden;background:#fff;scroll-snap-align:start;border:0;padding:0;font:inherit;color:inherit}
-  .sec:not(.gray) .card{box-shadow:0 0 0 1px var(--line)}
-  button.card{cursor:zoom-in}
-  @media (min-width:760px){ .strip{justify-content:center;margin:44px 0 0;padding:4px 0 14px;gap:18px;overflow:visible} .card{flex:0 1 232px} }
+  /* ---------- Carrousels ---------- */
+  .caro{--w:min(62vw,250px);margin-top:30px}
+  @media (min-width:760px){ .caro{--w:270px;margin-top:40px} }
+  .track{position:relative;height:calc(var(--w)*1280/591 + 34px);margin:0 -22px;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+  .track.drag{cursor:grabbing}
+  .card{position:absolute;left:50%;top:8px;width:var(--w);margin-left:calc(var(--w)/-2);aspect-ratio:591/1280;border-radius:22px;overflow:hidden;background:#fff center/cover no-repeat;
+        border:0;padding:0;font:inherit;color:inherit;box-shadow:0 0 0 1px var(--line),0 22px 34px -26px rgba(23,19,15,.7);transition:transform .5s var(--ease),opacity .5s var(--ease);will-change:transform}
+  .track.drag .card,.card.jump{transition:none}
+  button.card.on{cursor:zoom-in}
+  .card img,.card video{-webkit-user-drag:none}
+  .nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+  .nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+  .nav button:hover{background:var(--soft)}
+  .nav svg{width:20px;height:20px}
+  .dots{display:flex;gap:7px}
+  .dots i{width:8px;height:8px;border-radius:9px;background:#cdbfa9;transition:width .3s var(--ease),background .3s}
+  .dots i.on{width:24px;background:var(--btn)}
   .note{font-size:14px;line-height:1.45;color:var(--muted);text-align:center;max-width:560px;margin:12px auto 0;text-wrap:balance}
   .slot{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:18px;text-align:center;font-size:14px;line-height:1.4;color:var(--muted);
         background:repeating-linear-gradient(135deg,#fffdf9 0 12px,#f7f0e5 12px 24px)}
   .slot svg{width:34px;height:34px;color:var(--btn)}
 
   /* Captures de gains : colonne des revenus encadrée */
-  .shot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
-  .shot img{display:block;width:100%;height:100%;pointer-events:none}
+  .shot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:center/100% 100% no-repeat}
+  .shot img{display:block;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .35s}
+  .shot img.ok{opacity:1}
   .dim{position:absolute;inset:0;width:100%;height:100%;opacity:.38;pointer-events:none}
   .hbox{position:absolute;border:2px solid var(--red);border-radius:6px;pointer-events:none;box-shadow:0 0 0 2px rgba(239,29,29,.25)}
   .hbox em{display:none}
@@ -232,7 +245,7 @@
       <div class="offer" id="offre">
         <div class="if-open">
           <p class="price" data-prix>3 500 FCFA</p>
-          <p class="price-sub">puis <span data-prix-apres>4 500 FCFA</span> à la réouverture</p>
+          <p class="price-sub">puis <strong class="next" data-prix-apres>4 500 FCFA</strong> à la réouverture</p>
           <p class="cd-label">Les inscriptions ferment <span data-dl="label">ce soir à minuit</span></p>
           <div class="cd" data-cd role="timer" aria-label="Temps restant avant la fermeture">
             <div class="cd-u cd-d"><b data-u="d">00</b><small>jours</small></div>
@@ -245,9 +258,10 @@
           <p class="price">Fermé</p>
           <p class="closed-msg">Je mets la formation à jour et je prépare de nouveaux bonus. Les inscriptions rouvriront bientôt, à <span data-prix-apres>4 500 FCFA</span>.</p>
         </div>
+        <p class="inc">Tu paies une fois, tout est compris :</p>
         <ul class="checks">
-          <li>Les groupes WhatsApp et Telegram</li>
-          <li>Toutes les vidéos de formation</li>
+          <li>Toutes mes vidéos de formation</li>
+          <li>L'accompagnement WhatsApp et Telegram</li>
         </ul>
         <a class="btn js-buy" id="hero-cta" href="#offre">Rejoindre la formation</a>
         <p class="fine if-open">Dès ton paiement, tu reçois les liens des groupes.</p>
@@ -300,13 +314,13 @@
         <h2>Mes gains et ceux de mes élèves.</h2>
         <p class="lead">Des captures prises directement sur Adsterra, revenus encadrés en rouge.</p>
       </div>
-      <div class="strip sr">
-        <button type="button" class="card" data-src="images/gains-1.jpg" data-ratio="0.6102" data-boxes='[[67.47, 25.82, 29.94, 73.69]]' data-alt="Capture des revenus Adsterra 1"></button>
-        <button type="button" class="card" data-src="images/gains-2.jpg" data-ratio="0.5389" data-boxes='[[68.89, 37.72, 25.93, 61.88]]' data-alt="Capture des revenus Adsterra 2"></button>
-        <button type="button" class="card" data-src="images/gains-3.jpg" data-ratio="0.4617" data-boxes='[[69.04, 10.78, 25.72, 88.83]]' data-alt="Capture des revenus Adsterra 3"></button>
-        <button type="button" class="card" data-src="images/gains-4.jpg" data-ratio="0.4617" data-boxes='[[67.34, 7.19, 18.95, 92.19]]' data-alt="Capture des revenus Adsterra 4"></button>
-      </div>
-      <p class="note">Touche une capture pour l'agrandir.</p>
+      <div class="caro sr"><div class="track">
+        <button type="button" class="card" data-src="images/gains-1.webp" data-ratio="0.6102" data-boxes='[[67.47, 25.82, 29.94, 73.69]]' data-alt="Capture des revenus Adsterra 1"></button>
+        <button type="button" class="card" data-src="images/gains-2.webp" data-ratio="0.5389" data-boxes='[[68.89, 37.72, 25.93, 61.88]]' data-alt="Capture des revenus Adsterra 2"></button>
+        <button type="button" class="card" data-src="images/gains-3.webp" data-ratio="0.4617" data-boxes='[[69.04, 10.78, 25.72, 88.83]]' data-alt="Capture des revenus Adsterra 3"></button>
+        <button type="button" class="card" data-src="images/gains-4.webp" data-ratio="0.4617" data-boxes='[[67.34, 7.19, 18.95, 92.19]]' data-alt="Capture des revenus Adsterra 4"></button>
+      </div></div>
+      <p class="note">Fais glisser pour voir la suite, touche pour agrandir.</p>
     </div>
   </section>
 
@@ -318,7 +332,7 @@
         <h2>Le genre de sites que tu vas créer.</h2>
         <p class="lead">Actualité, voyage, bons plans : tu choisis ton sujet et tu le crées avec l'IA, sans écrire une ligne de code.</p>
       </div>
-      <div class="strip sr" id="sites-strip"></div>
+      <div class="caro sr"><div class="track" id="sites-strip"></div></div>
     </div>
   </section>
 
@@ -330,13 +344,13 @@
         <h2>Voilà à quoi ressemble une pub sur un site.</h2>
         <p class="lead">Tu en vois tous les jours sans y faire attention. Ici, je les ai encadrées en rouge.</p>
       </div>
-      <div class="strip sr">
-        <button type="button" class="card" data-src="sites-pubs-encadrees/site-1.jpg" data-alt="Site actulome.com : deux publicités encadrées en rouge, une bannière en haut et une en bas"></button>
-        <button type="button" class="card" data-src="sites-pubs-encadrees/site-2.jpg" data-alt="Site actulome.com : une publicité au milieu des articles et une bannière en bas, encadrées en rouge"></button>
-        <button type="button" class="card" data-src="sites-pubs-encadrees/site-3.jpg" data-alt="Site gnatepe.com : une grande publicité sous le menu, encadrée en rouge"></button>
-        <button type="button" class="card" data-src="sites-pubs-encadrees/site-4.jpg" data-alt="Site oriinfos.com : une publicité tout en haut de l'article, encadrée en rouge"></button>
-      </div>
-      <p class="note">Touche une image pour l'agrandir. Ces sites sont des exemples : leurs publicités ne viennent pas forcément d'Adsterra.</p>
+      <div class="caro sr"><div class="track">
+        <button type="button" class="card" data-src="sites-pubs-encadrees/site-1.webp" data-ratio="0.4617" data-alt="Site actulome.com : deux publicités encadrées en rouge, une bannière en haut et une en bas"></button>
+        <button type="button" class="card" data-src="sites-pubs-encadrees/site-2.webp" data-ratio="0.4617" data-alt="Site actulome.com : une publicité au milieu des articles et une bannière en bas, encadrées en rouge"></button>
+        <button type="button" class="card" data-src="sites-pubs-encadrees/site-3.webp" data-ratio="0.4617" data-alt="Site gnatepe.com : une grande publicité sous le menu, encadrée en rouge"></button>
+        <button type="button" class="card" data-src="sites-pubs-encadrees/site-4.webp" data-ratio="0.4617" data-alt="Site oriinfos.com : une publicité tout en haut de l'article, encadrée en rouge"></button>
+      </div></div>
+      <p class="note">Fais glisser pour voir la suite, touche pour agrandir. Ces sites sont des exemples : leurs publicités ne viennent pas forcément d'Adsterra.</p>
     </div>
   </section>
 
@@ -474,24 +488,50 @@
     setTimeout(loop, 1000 - (Date.now() % 1000) + 15);
   })();
 
-  /* ---------- Enregistrements d'écran : lus seulement quand ils sont visibles ---------- */
-  var vio = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      var v = e.target;
-      if (e.isIntersecting) {
-        if (!v.src) v.src = v.getAttribute('data-src');
-        var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; });
-      } else if (v.src) v.pause();
-    });
-  }, { threshold: 0.25 }) : null;
+  /* ---------- Aperçus minuscules, visibles tout de suite, même avec une connexion lente ---------- */
+  var MINI = {
+    "images/gains-1.webp": "UklGRkYAAABXRUJQVlA4IDoAAAAQAwCdASoOABcAPu1iqU2ppaOiMAgBMB2JaQAAW+9rR8AA/pG/mBeQckYXp9m4VLDe4FARoADhaMAA",
+    "images/gains-2.webp": "UklGRlAAAABXRUJQVlA4IEQAAADwAgCdASoOABoAPu1iqU2ppaOiMAgBMB2JaQAAUcb0GAD+J7w15bvuf2qlcKAh8GNdp6hwCeWAmlRksRKawEykQhgAAA==",
+    "images/gains-3.webp": "UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoOAB4APu1iqk2ppaQiMAgBMB2JZwABHuuoIUQDxsAA3mf+AdBRaEd7EjX67wNt917UynCO1R7DQsFanyqLJ/Zzc1YKGAAA",
+    "images/gains-4.webp": "UklGRlYAAABXRUJQVlA4IEoAAABwAwCdASoOAB4APu1mq04ppaQiMAgBMB2JZwABHuqpTfL3KwAA3mf+AYpvwbHgncZ6k4AiE8yr/PDqP90rAQ6X7ji+eWVlhAQMAA==",
+    "sites-pubs-encadrees/site-1.webp": "UklGRrIAAABXRUJQVlA4IKYAAAAwBACdASoOAB4APu1iqU2ppaOiMAgBMB2JQBadZYA2WQw9Cu9h59qE+YAAy0/AsBa5Jkc89+cS+7o3JZQkwjJkXQZlhbgXFVqY/P/K9PgyNKlU3Uf93lvkJixvwmL/Kv9O9LFYoOkfga2oedWkXdj41YL9rWS2RM6pfthDqwWrxMXxBeupKe1RLVv6+/XElglWXLh6BFZ4NApObxFy4B1e5n0urAAA",
+    "sites-pubs-encadrees/site-2.webp": "UklGRr4AAABXRUJQVlA4ILIAAACQBACdASoOAB4APu1iqU2ppaOiMAgBMB2JbAC7MoEUbhNB8hi2YdCGw1b/SMAAzKP+O4+eN0gNDJ5QKDgDPnD8ctE+f4kozn5yUJx9aIbVT5BsorCq2EJWyfkGDCABZ51v229+EW166s0Lee/tLUfgvi5ecWoN9wRbYmogjMZnavzUA6O62eLSokPirMVzMGwF3xuVp6YHk9k7aNp9Lshx/h70HWn9glmferXy0rliAAAA",
+    "sites-pubs-encadrees/site-3.webp": "UklGRqoAAABXRUJQVlA4IJ4AAAAQBACdASoOAB4APu1qrU8ppiQiMAgBMB2JQAXf+A8f8pq6xhaTZnkToAD+J6oIOID1rAA7nzZKiQhGJ2/UHoMc8HCDAEqRlm3f5p9XGb9tn0fiY8j+b3TgeHr9L2L7sZJvnKicCP1jWT89/8blQISeSyePun4srbjotVP3k9O7BekykGZsP2Z38FeQdDOhe+UwUrc2LCJ1WGbMdHEAAA==",
+    "sites-pubs-encadrees/site-4.webp": "UklGRoYAAABXRUJQVlA4IHoAAACQAwCdASoOAB4APu1iqU2ppaOiMAgBMB2JYwC3uCHShRS/Xm2AAP55I8Ff0wC6uyl/9v7gFPHnhq5AZPLYStXj1FDZmyp6wm4Y9cAvLgLv1WeQh5opVnpcWk5OaleeQ/eNKKvfUTTyq2LV17dvcA4X6HO3PJBEHDwAAA==",
+    "videos/formations.webp": "UklGRpwAAABXRUJQVlA4IJAAAABQBACdASoOAB4APu1iqU2ppaOiMAgBMB2JYwBTAAex4AGIzqiLyw1e5NYuAP7sOoV4nMqbFDxTlMk0kfRx3DHxHgZh1JBAWt/H1jwoIuob9dXUSYxnqmNiz4Ssb17lgVUoKTNnRZ3i4AT9Vd972EJGi+UdxSBEJvx3kiGf7sSzgw/zO+iSjfIL8I4wGiECAAA=",
+    "videos/site-1.webp": "UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoOAB4APu1iqU2ppaOiMAgBMB2JZQC7ACHh3KjGF/RCsg0AAP7c++za499xwa+nQWLI4O3jgy5i9LhrT/J/6LBbHKTW6hy5HbXb2kAmN/nUA9494FMGNl4c9SvN+ldoLEdHZgrQ6/RuD8ulq6zazpcpdfAAAA==",
+    "videos/site-2.webp": "UklGRsQAAABXRUJQVlA4ILgAAABQBACdASoOAB4APu1iqU2ppaOiMAgBMB2JaAC7AGlaBAg/00Yy1wKTUrXYAP7vlGp/bthMV1slPAjFTVfwEP4IYQoJU8r4/3hyNZP2FGGveSoHcsjI1dRV0+0V+zslPwQonFItKjFtTL7nwfxMPqkDVIqZJ+IJdzL2Nt1NnpT9LfbpfEj1dQQms/x6GoGv7WnR3w8xTh+xO5iZaIKuWLETcWTQEoSL4RY9pddPNgh9RnDlM2n3yAAA",
+    "videos/site-3.webp": "UklGRpgAAABXRUJQVlA4IIwAAAAQBACdASoOAB4APu1iqU2ppaOiMAgBMB2JZwBTBA/4Lv87Vh5mdoLFgAD+8zn6meLWni6VWS0D7an++UH7M93/nXjd1e7KwRW/uiLnxwa7+6cB9M5cgoIyfp/3WV2v9eHenXQeK/YU7r6EM6A/DNrZcoX/lKcHLyMFpwuXDubp8ZK7Z1Gy4PfazAAAAA==",
+    "videos/site-4.webp": "UklGRrYAAABXRUJQVlA4IKoAAAAwBACdASoOAB4APu1iqU2ppaQiMAgBMB2JYgCw/f/gvFA1cvVz4s8jC8AA/va0Tm17nO35aT0Ms6O18v00v+++pGprU0BcUNZVkDqH68GnETXfKQ0JYNHa2Zn2F3uPmSBVg0vm1kU/vrur/tYoxNt7PfTduMPv0OwkVYUO8GXlIOj5t3voJji8yz+8ER9NZzeuASrCQ488S1BwX3HHZRHHCFQjsYnimFmAAA=="
+  };
+  function mini(path) { return MINI[path] ? 'url(data:image/webp;base64,' + MINI[path] + ')' : ''; }
+  var retry = function (el, load) {                       // connexion coupée : on réessaie 4 fois
+    var n = 0;
+    el.addEventListener('error', function () { if (n++ < 4) setTimeout(load, 2000 * n); });
+  };
+
+  /* ---------- Enregistrements d'écran ---------- */
   function addVideo(box, src, label) {
-    var v = document.createElement('video');
+    var v = document.createElement('video'), poster = src.replace(/\.mp4$/, '.webp');
     v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', label);
-    v.poster = src.replace(/\.mp4$/, '.jpg');
-    v.setAttribute('data-src', src);
+    box.style.backgroundImage = mini(poster);
+    whenNear(box, function () { v.poster = poster; });
+    v._play = function () {
+      if (!v.src) { v.src = src; retry(v, function () { v.load(); v.play().catch(function () {}); }); }
+      var p = v.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') v.controls = true; });
+    };
     box.appendChild(v);
-    if (vio) vio.observe(v); else { v.src = src; v.controls = true; }
+    return v;
+  }
+  function whenNear(el, fn, margin) {
+    if (!('IntersectionObserver' in window)) return fn();
+    var o = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); fn(); } }, { rootMargin: (margin || 700) + 'px 0px' });
+    o.observe(el);
+  }
+  function whileVisible(el, fn) {
+    if (!('IntersectionObserver' in window)) return fn(true);
+    new IntersectionObserver(function (es) { fn(es[es.length - 1].isIntersecting); }, { threshold: 0.3 }).observe(el);
   }
   function addSlot(box, text) {
     var s = document.createElement('div');
@@ -501,7 +541,10 @@
     box.appendChild(s);
   }
   var phone = $('#phone'), screen_ = $('.screen', phone);
-  if (C.videoPlateforme) addVideo(screen_, C.videoPlateforme, 'Les vidéos de formation rangées dans Google Drive');
+  if (C.videoPlateforme) {
+    var pv = addVideo(screen_, C.videoPlateforme, 'Les vidéos de formation rangées dans Google Drive');
+    whileVisible(phone, function (vis) { if (vis) pv._play(); else pv.pause(); });
+  }
   else if (C.brouillon) addSlot(screen_, "Ici, l'enregistrement d'écran de ta plateforme de formations");
   else { phone.hidden = true; $('#plateforme').classList.add('solo'); }
 
@@ -522,7 +565,89 @@
     srs.forEach(function (el) { io.observe(el); });
   } else srs.forEach(function (el) { el.classList.add('in'); });
 
-  /* ---------- Captures : miniatures + agrandissement ---------- */
+  /* ---------- Carrousels : glisser, flèches, clavier ---------- */
+  function carousel(track) {
+    var cards = $$('.card', track), n = cards.length, box = track.parentNode;
+    if (!n) return;
+    var pos = 0, visible = false, moved = false;
+    var active = function () { return ((Math.round(pos) % n) + n) % n; };
+    var rel = function (i, p) { var d = (((i - p) % n) + n) % n; return d > n / 2 ? d - n : d; };
+    function put(c, d) {
+      var w = c.offsetWidth, step = track.clientWidth > 700 ? w * 1.06 : w * 0.88, a = Math.abs(d);
+      c.style.transform = 'translateX(' + (d * step) + 'px) scale(' + (1 - Math.min(a, 2) * 0.14) + ')';
+      c.style.opacity = a <= 1 ? 1 - 0.45 * a : Math.max(0, 0.55 - (a - 1) * 0.9);
+      c.style.zIndex = 10 - Math.round(a * 4);
+      c.style.pointerEvents = a > 1.4 ? 'none' : '';
+      c._d = d;
+    }
+    function settle() {
+      var k = active();
+      cards.forEach(function (c, i) {
+        c.classList.toggle('on', i === k);
+        if (c.tagName === 'BUTTON') c.tabIndex = i === k ? 0 : -1;
+        c.setAttribute('aria-hidden', i === k ? 'false' : 'true');
+        var v = $('video', c);
+        if (v) { if (i === k && visible) v._play(); else if (v.src) v.pause(); }
+      });
+      $$('.dots i', box).forEach(function (d, i) { d.classList.toggle('on', i === k); });
+    }
+    function go(target) {
+      var delta = target - pos;
+      cards.forEach(function (c, i) {
+        var d = rel(i, target), start = d + delta;         // d'où la carte doit partir
+        if (Math.abs(c._d - start) > 0.01) { c.classList.add('jump'); put(c, start); void c.offsetWidth; c.classList.remove('jump'); }
+      });
+      cards.forEach(function (c, i) { put(c, rel(i, target)); });
+      pos = target; settle();
+    }
+    if (n > 1) {
+      box.insertAdjacentHTML('beforeend', '<div class="nav"><button type="button" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+        '<span class="dots" aria-hidden="true">' + cards.map(function () { return '<i></i>'; }).join('') + '</span>' +
+        '<button type="button" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>');
+      var bt = $$('.nav button', box);
+      bt[0].addEventListener('click', function () { go(Math.round(pos) - 1); });
+      bt[1].addEventListener('click', function () { go(Math.round(pos) + 1); });
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') go(Math.round(pos) - 1); else if (e.key === 'ArrowRight') go(Math.round(pos) + 1);
+      });
+      var x0 = null, y0, p0, t0;
+      track.addEventListener('pointerdown', function (e) { if (e.button) return; x0 = e.clientX; y0 = e.clientY; p0 = pos; t0 = Date.now(); moved = false; });
+      track.addEventListener('pointermove', function (e) {
+        if (x0 === null) return;
+        var dx = e.clientX - x0;
+        if (!moved) {
+          if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(e.clientY - y0)) return;
+          moved = true; track.classList.add('drag');
+          try { track.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        pos = p0 - Math.max(-1, Math.min(1, dx / (cards[0].offsetWidth * 0.95)));
+        cards.forEach(function (c, i) { put(c, rel(i, pos)); });
+      });
+      var end = function (e) {
+        if (x0 === null) return;
+        var dx = e.clientX - x0, quick = Date.now() - t0 < 300 && Math.abs(dx) > 24; x0 = null;
+        if (!moved) return;
+        track.classList.remove('drag');
+        go(e.type === 'pointercancel' ? Math.round(pos) : quick ? p0 - (dx > 0 ? 1 : -1) : Math.round(pos));
+        setTimeout(function () { moved = false; }, 60);
+      };
+      track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end);
+      track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    }
+    track.addEventListener('click', function (e) {
+      if (moved) { e.stopPropagation(); return; }
+      var c = e.target.closest ? e.target.closest('.card') : null;
+      if (!c || c.classList.contains('on')) return;        // la carte du centre garde son action
+      e.stopPropagation(); go(Math.round(pos) + Math.round(c._d));
+    }, true);
+    window.addEventListener('resize', function () { cards.forEach(function (c, i) { put(c, rel(i, pos)); }); });
+    cards.forEach(function (c, i) { c.classList.add('jump'); put(c, rel(i, 0)); void c.offsetWidth; c.classList.remove('jump'); });
+    settle();
+    whileVisible(track, function (vis) { visible = vis; settle(); });
+  }
+  $$('.track').forEach(carousel);
+
+  /* ---------- Captures : images + agrandissement ---------- */
   var lb = $('#lb'), lbX = $('.lb-x', lb), CARD_RATIO = 591 / 1280, maskN = 0, opener = null;
   function closeLb() { if (!lb.classList.contains('open')) return; lb.classList.remove('open'); if (opener) opener.focus({ preventScroll: true }); }
   lb.addEventListener('click', closeLb);
@@ -560,17 +685,17 @@
     opener = from; lb.classList.add('open'); lbX.focus({ preventScroll: true });
   }
   $$('button.card').forEach(function (th) {
-    var img = new Image();
-    img.onload = function () {
-      var r = parseFloat(th.getAttribute('data-ratio')) || (img.naturalWidth / img.naturalHeight);
-      var shot = buildShot(img, r, JSON.parse(th.getAttribute('data-boxes') || '[]'));
-      if (r < CARD_RATIO) { shot.style.height = '100%'; shot.style.width = (r / CARD_RATIO * 100) + '%'; }
-      else { shot.style.width = '100%'; shot.style.height = (CARD_RATIO / r * 100) + '%'; }
-      th.appendChild(shot);
-      th.addEventListener('click', function () { openLb(shot, th); });
-    };
+    var img = new Image(), src = th.getAttribute('data-src'), r = parseFloat(th.getAttribute('data-ratio'));
     img.alt = th.getAttribute('data-alt') || '';
-    img.src = th.getAttribute('data-src');
+    var shot = buildShot(img, r, JSON.parse(th.getAttribute('data-boxes') || '[]'));
+    shot.style.backgroundImage = mini(src);
+    if (r < CARD_RATIO) { shot.style.height = '100%'; shot.style.width = (r / CARD_RATIO * 100) + '%'; }
+    else { shot.style.width = '100%'; shot.style.height = (CARD_RATIO / r * 100) + '%'; }
+    th.appendChild(shot);
+    th.addEventListener('click', function () { openLb(shot, th); });
+    img.onload = function () { img.classList.add('ok'); };
+    var load = function () { img.src = src + (img.src ? '?r=' + Date.now() : ''); };
+    retry(img, load); whenNear(th, load, 900);
   });
 
   /* ---------- Barre du bas : visible dès que le premier bouton n'est pas à l'écran ---------- */
