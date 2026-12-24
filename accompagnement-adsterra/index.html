@@ -29,7 +29,7 @@
     // Pour voir la page "inscriptions fermées" avant l'heure : ajoute ?ferme=1 à l'adresse
 
     /* ---------- Tes enregistrements d'écran ----------
-       Fichiers .mp4 du dossier "videos". Chaque vidéo a une image du même nom en .webp,
+       Fichiers .mp4 du dossier "videos" (et une version .av1.mp4, plus légère, pour les téléphones récents). Chaque vidéo a une image du même nom en .webp,
        affichée pendant le chargement. */
     videoPlateforme: "videos/formations.mp4",
     videosSites: ["videos/site-1.mp4", "videos/site-2.mp4", "videos/site-3.mp4", "videos/site-4.mp4"],
@@ -51,8 +51,9 @@
   }
 </script>
 
+<link rel="preload" href="fonts/inter-fr.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face{font-family:"Inter";src:url("fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+  @font-face{font-family:"Inter";src:url("fonts/inter-fr.woff2") format("woff2");font-weight:400 700;font-display:swap}
   :root{
     color-scheme:light;
     --ink:#17130f; --muted:#6d6359; --bg:#faf6ef; --soft:#f3ece1; --line:#e2d7c6;
@@ -503,14 +504,30 @@
   };
 
   /* ---------- Enregistrements d'écran ---------- */
+  var AV1 = document.createElement('video').canPlayType('video/mp4; codecs="av01.0.04M.08"') === 'probably';
   function addVideo(box, src, label) {
     var v = document.createElement('video'), poster = src.replace(/\.mp4$/, '.webp');
     v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', label);
     box.style.backgroundImage = mini(poster);
     whenNear(box, function () { v.poster = poster; });
+    var started = false, want = false;
+    v._load = function () {
+      if (started) return;
+      started = true; v.preload = 'auto';
+      if (AV1) {
+        v.src = src.replace(/\.mp4$/, '.av1.mp4');
+        v.addEventListener('error', function () { plain(); }, { once: true });
+      } else plain();
+    };
+    function plain() {
+      v.src = src;
+      retry(v, function () { v.load(); if (want) v.play().catch(function () {}); });
+      if (want) v.play().catch(function () {});
+    }
+    v._stop = function () { want = false; if (started) v.pause(); };
     v._play = function () {
-      if (!v.src) { v.src = src; retry(v, function () { v.load(); v.play().catch(function () {}); }); }
+      want = true; v._load();
       var p = v.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') v.controls = true; });
     };
     box.appendChild(v);
@@ -535,7 +552,8 @@
   var phone = $('#phone'), screen_ = $('.screen', phone);
   if (C.videoPlateforme) {
     var pv = addVideo(screen_, C.videoPlateforme, 'Les vidéos de formation rangées dans Google Drive');
-    whileVisible(phone, function (vis) { if (vis) pv._play(); else pv.pause(); });
+    whileVisible(phone, function (vis) { if (vis) pv._play(); else pv._stop(); });
+    whenNear(phone, pv._load, 350);
   }
   else if (C.brouillon) addSlot(screen_, "Ici, l'enregistrement d'écran de ta plateforme de formations");
   else { phone.hidden = true; $('#plateforme').classList.add('solo'); }
@@ -579,7 +597,7 @@
         if (c.tagName === 'BUTTON') c.tabIndex = i === k ? 0 : -1;
         c.setAttribute('aria-hidden', i === k ? 'false' : 'true');
         var v = $('video', c);
-        if (v) { if (i === k && visible) v._play(); else if (v.src) v.pause(); }
+        if (v) { if (i === k && visible) v._play(); else v._stop(); }
       });
       $$('.dots i', box).forEach(function (d, i) { d.classList.toggle('on', i === k); });
     }
@@ -636,6 +654,7 @@
     cards.forEach(function (c, i) { c.classList.add('jump'); put(c, rel(i, 0)); void c.offsetWidth; c.classList.remove('jump'); });
     settle();
     whileVisible(track, function (vis) { visible = vis; settle(); });
+    var v0 = $('video', cards[0]); if (v0) whenNear(track, v0._load, 350);
   }
   $$('.track').forEach(carousel);
 
@@ -674,19 +693,24 @@
     var old = $('.shot', lb); if (old) old.remove();
     lb.appendChild(cl);
     void cl.offsetWidth;
+    var ci = $('img', cl), full = new Image();             // l'image entière remplace l'aperçu dès qu'elle est là
+    full.onload = function () { ci.src = full.src; ci.classList.add('ok'); };
+    full.src = cl.getAttribute('data-full');
     opener = from; lb.classList.add('open'); lbX.focus({ preventScroll: true });
   }
   $$('button.card').forEach(function (th) {
     var img = new Image(), src = th.getAttribute('data-src'), r = parseFloat(th.getAttribute('data-ratio'));
+    var leger = src.replace('images/gains-', 'mini/gains-').replace('sites-pubs-encadrees/site-', 'mini/pub-');
     img.alt = th.getAttribute('data-alt') || '';
     var shot = buildShot(img, r, JSON.parse(th.getAttribute('data-boxes') || '[]'));
     shot.style.backgroundImage = mini(src);
     if (r < CARD_RATIO) { shot.style.height = '100%'; shot.style.width = (r / CARD_RATIO * 100) + '%'; }
     else { shot.style.width = '100%'; shot.style.height = (CARD_RATIO / r * 100) + '%'; }
     th.appendChild(shot);
+    shot.setAttribute('data-full', src);
     th.addEventListener('click', function () { openLb(shot, th); });
     img.onload = function () { img.classList.add('ok'); };
-    var load = function () { img.src = src + (img.src ? '?r=' + Date.now() : ''); };
+    var load = function () { img.src = leger + (img.src ? '?r=' + Date.now() : ''); };
     retry(img, load); whenNear(th, load, 900);
   });
 
