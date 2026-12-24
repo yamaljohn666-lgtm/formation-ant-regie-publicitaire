@@ -280,7 +280,7 @@
           <li><b>Les groupes d'accompagnement</b><span>Sur WhatsApp et Telegram, je te suis étape par étape et je réponds à tes questions.</span></li>
         </ul>
       </div>
-      <figure class="phone sr" id="phone"><div class="screen"></div></figure>
+      <figure class="phone" id="phone"><div class="screen"></div></figure>
     </div>
   </section>
 
@@ -308,7 +308,7 @@
         <p class="eyebrow">Les preuves</p>
         <h2>Mes gains et ceux de mes élèves.</h2>
       </div>
-      <div class="caro sr"><div class="track">
+      <div class="caro"><div class="track">
         <button type="button" class="card" data-src="images/gains-1.webp" data-ratio="0.6102" data-boxes='[[67.47, 25.82, 29.94, 73.69]]' data-alt="Capture des revenus Adsterra 1"></button>
         <button type="button" class="card" data-src="images/gains-2.webp" data-ratio="0.5389" data-boxes='[[68.89, 37.72, 25.93, 61.88]]' data-alt="Capture des revenus Adsterra 2"></button>
         <button type="button" class="card" data-src="images/gains-3.webp" data-ratio="0.4617" data-boxes='[[69.04, 10.78, 25.72, 88.83]]' data-alt="Capture des revenus Adsterra 3"></button>
@@ -326,7 +326,7 @@
         <h2>Le genre de sites que tu vas créer.</h2>
         <p class="lead">Tu choisis ton sujet et tu le crées avec l'IA, sans écrire une ligne de code.</p>
       </div>
-      <div class="caro sr"><div class="track" id="sites-strip"></div></div>
+      <div class="caro"><div class="track" id="sites-strip"></div></div>
     </div>
   </section>
 
@@ -337,7 +337,7 @@
         <p class="eyebrow">Les publicités</p>
         <h2>Voilà à quoi ressemble une pub sur un site.</h2>
       </div>
-      <div class="caro sr"><div class="track">
+      <div class="caro"><div class="track">
         <button type="button" class="card" data-src="sites-pubs-encadrees/site-1.webp" data-ratio="0.4617" data-alt="Site actulome.com : deux publicités encadrées en rouge, une bannière en haut et une en bas"></button>
         <button type="button" class="card" data-src="sites-pubs-encadrees/site-2.webp" data-ratio="0.4617" data-alt="Site actulome.com : une publicité au milieu des articles et une bannière en bas, encadrées en rouge"></button>
         <button type="button" class="card" data-src="sites-pubs-encadrees/site-3.webp" data-ratio="0.4617" data-alt="Site gnatepe.com : une grande publicité sous le menu, encadrée en rouge"></button>
@@ -571,7 +571,7 @@
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+    }, { rootMargin: '0px 0px 30% 0px' });
     srs.forEach(function (el) { io.observe(el); });
   } else srs.forEach(function (el) { el.classList.add('in'); });
 
