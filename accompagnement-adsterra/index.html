@@ -222,6 +222,17 @@
     .js .sr{opacity:1;transform:none}
   }
 </style>
+
+<!-- Compteur de visites Vercel : gratuit et anonyme. Pour ne pas compter tes propres visites, ouvre une fois la page avec ?moi=1 -->
+<script>
+  try { if (/[?&]moi=1/.test(location.search)) localStorage.setItem('va-disable', '1'); } catch (e) {}
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.va('beforeSend', function (event) {
+    try { if (localStorage.getItem('va-disable')) return null; } catch (e) {}
+    return event;
+  });
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
