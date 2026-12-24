@@ -101,8 +101,10 @@
   .price{font-size:44px;line-height:1.05;font-weight:600;letter-spacing:-.025em}
   .price-sub{font-size:15px;color:var(--cream);margin-top:6px}
   .price-sub .next{font-size:22px;font-weight:700;letter-spacing:-.02em;color:#ff4d4d;white-space:nowrap}
-  .cd-label{margin-top:18px;font-size:14px;font-weight:600;color:#ff8a55}
-  .cd{display:flex;gap:8px;margin-top:8px}
+  .cd-label{font-size:17px;line-height:1.35;font-weight:600;text-wrap:balance}
+  .cd-label span{color:#ff8a55;white-space:nowrap}
+  .cd{display:flex;gap:8px;margin-top:14px}
+  .cd + .price{margin-top:20px}
   .cd-u{flex:1;min-width:0;padding:10px 4px 8px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);overflow:hidden}
   .cd-u.hide{display:none}
   .cd-u b{display:block;font-size:28px;font-weight:600;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -116,8 +118,6 @@
   .checks li{position:relative;padding-left:32px}
   .checks li::before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;
       background:var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7.5 10 16.5 5.5 12'/%3E%3C/svg%3E") center/13px no-repeat}
-  .inc{margin-top:20px;font-size:16px;font-weight:600;text-align:left}
-  .offer .checks{margin-top:11px;display:grid;gap:9px;font-size:15px;line-height:1.4}
 
   .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;padding:12px 22px;border-radius:999px;
        background:var(--btn);color:#fff;font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.2;text-decoration:none;text-align:center;transition:background .2s,transform .2s var(--ease)}
@@ -226,8 +226,8 @@
 
 <!-- ===== Compte à rebours ===== -->
 <div class="topbar">
-  <div class="in if-open"><span class="rdot"></span><span><span class="long">Inscriptions ouvertes <span data-dl="until">jusqu'à ce soir minuit</span> · </span>Fermeture dans <b data-cdi>--:--:--</b></span></div>
-  <div class="in if-closed"><span class="rdot"></span><span>Inscriptions fermées · Réouverture bientôt</span></div>
+  <div class="in if-open"><span class="rdot"></span><span><span class="long">Accès ouvert <span data-dl="until">jusqu'à ce soir minuit</span> · </span>Fermeture dans <b data-cdi>--:--:--</b></span></div>
+  <div class="in if-closed"><span class="rdot"></span><span>Accès fermé · Réouverture bientôt</span></div>
 </div>
 
 <header class="brand"><div class="wrap">Accompagnement Adsterra</div></header>
@@ -244,25 +244,20 @@
 
       <div class="offer" id="offre">
         <div class="if-open">
-          <p class="price" data-prix>3 500 FCFA</p>
-          <p class="price-sub">puis <strong class="next" data-prix-apres>4 500 FCFA</strong> à la réouverture</p>
-          <p class="cd-label">Les inscriptions ferment <span data-dl="label">ce soir à minuit</span></p>
+          <p class="cd-label">L'accès aux formations et aux groupes d'accompagnement prend fin <span data-dl="label">ce soir à minuit</span></p>
           <div class="cd" data-cd role="timer" aria-label="Temps restant avant la fermeture">
             <div class="cd-u cd-d"><b data-u="d">00</b><small>jours</small></div>
             <div class="cd-u"><b data-u="h">00</b><small>heures</small></div>
             <div class="cd-u"><b data-u="m">00</b><small>min</small></div>
             <div class="cd-u"><b data-u="s">00</b><small>sec</small></div>
           </div>
+          <p class="price" data-prix>3 500 FCFA</p>
+          <p class="price-sub">puis <strong class="next" data-prix-apres>4 500 FCFA</strong> à la réouverture</p>
         </div>
         <div class="if-closed">
           <p class="price">Fermé</p>
-          <p class="closed-msg">Je mets la formation à jour et je prépare de nouveaux bonus. Les inscriptions rouvriront bientôt, à <span data-prix-apres>4 500 FCFA</span>.</p>
+          <p class="closed-msg">Je mets la formation à jour et je prépare de nouveaux bonus. L'accès rouvrira bientôt, à <span data-prix-apres>4 500 FCFA</span>.</p>
         </div>
-        <p class="inc">Tu paies une fois, tout est compris :</p>
-        <ul class="checks">
-          <li>Toutes mes vidéos de formation</li>
-          <li>L'accompagnement WhatsApp et Telegram</li>
-        </ul>
         <a class="btn js-buy" id="hero-cta" href="#offre">Rejoindre la formation</a>
         <p class="fine if-open">Dès ton paiement, tu reçois les liens des groupes.</p>
         <a class="btn alt js-chaine if-open" href="#offre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a2 2 0 0 0 3.4 0"/></svg>Recevoir les annonces</a>
@@ -277,12 +272,12 @@
       <div class="sr">
         <div class="head">
           <p class="eyebrow">Compris dans le prix</p>
-          <h2>Toutes mes formations, au même endroit.</h2>
-          <p class="lead">En plus des groupes, tu as accès au Drive où je range toutes mes vidéos. Tu avances à ton rythme, sur téléphone comme sur ordinateur.</p>
+          <h2>Tu paies une fois, tu as accès à tout.</h2>
+          <p class="lead">Les vidéos de formation, rangées dans un Drive, et les groupes où je t'accompagne. Tu avances à ton rythme, sur téléphone comme sur ordinateur.</p>
         </div>
         <ul class="checks points">
           <li><b>Toutes les vidéos de formation</b><span>Créer ton site internet, t'inscrire sur Adsterra, augmenter ton CPM, ouvrir ton compte PayPal et ton compte WebMoney.</span></li>
-          <li><b>Étape par étape</b><span>Tu regardes, tu fais la même chose de ton côté, et tu passes à la suite.</span></li>
+          <li><b>Les groupes d'accompagnement</b><span>Sur WhatsApp et Telegram, je te suis étape par étape et je réponds à tes questions.</span></li>
         </ul>
       </div>
       <figure class="phone sr" id="phone"><div class="screen"></div></figure>
@@ -398,7 +393,7 @@
 <div class="sticky" id="sticky">
   <div class="wrap">
     <p class="if-open"><span data-prix>3 500 FCFA</span><small>pour rejoindre la formation</small></p>
-    <p class="if-closed">Inscriptions fermées<small>réouverture bientôt</small></p>
+    <p class="if-closed">Accès fermé<small>réouverture bientôt</small></p>
     <a class="btn js-buy" data-court href="#offre">Rejoindre</a>
   </div>
 </div>
